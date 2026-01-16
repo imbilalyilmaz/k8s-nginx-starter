@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: my-nginx
+spec:
+  replicas: 2 # 2 adet Pod çalıştıracağız (biri ölürse diğeri çalışmaya devam eder)
+  selector:
+    matchLabels:
+      app: my-nginx
+  template:
+    metadata:
+      labels:
+        app: my-nginx
+    spec:
+      containers:
+      - name: nginx-container
+        image: simple-docker-nginx:latest
+        imagePullPolicy: Never 
+        ports:
+        - containerPort: 8
